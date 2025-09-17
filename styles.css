@@ -24,7 +24,7 @@
       .nav {
         background-color: rgb(164, 69, 85);
         width: 100%;
-        height: 20px;
+        
       }
       .nav ul {
         list-style: none;
@@ -35,6 +35,10 @@
         color: beige;
         font-size: 10px;
         padding: 5px;
+      }
+      .nav .nav-link{
+        display: flex;
+        justify-content: space-between;
       }
       .nav ul li:hover {
         color: blanchedalmond;
@@ -65,42 +69,42 @@
       .item-card {
         width: 100%;
         height: 300px;
-        box-shadow: 1px 10px 10px rgb(0, 0, 0);
+        box-shadow: 1px 1px 10px rgb(15, 15, 15);
         /* border: solid 1px; */
       }
       .item-card img {
         width: 100%;
-        height: 90%;
+        height: 280px;
       }
       .best-seller {
         display: grid;
-        gap: 20px;
-        grid: auto / auto auto auto auto auto;
+        gap: 15px;
+        grid: auto / auto auto auto auto;
       }
       .name-product{
         text-align: center;
         background-color: rgb(252, 164, 178);
         color: seashell;
-        font-size: 12px;
+        font-size: 14px;
         padding: 5%;
-        margin-top: -5%;
       }
       .item-card:hover {
         transform: scale(1.1);
-        transition: 0.7s;
+        transition: 0.5s;
         cursor: pointer;
       }
       .footer {
         background-color: rgb(164, 69, 85);
         color: beige;
-        font-size: 10px;
+        font-size: 8px;
         text-align: center;
         padding: 50px;
         margin-top: 300px;
         border-top: solid 1px rgb(252, 164, 178)  ;
       }
       .detail-product{
-        display: flex;  
+        display: flex; 
+        flex-direction: row; 
         margin-top: 2%;
       }
       .detail-product .img-product{
@@ -108,6 +112,7 @@
       }
       .detail-product img{
         width: 100%;
+        border-radius: 10px;
       }
       .detail-product .desc-product{
         width: 70%;
@@ -127,4 +132,53 @@
         background-color: rgb(164, 69, 85);
         color: white;
         cursor: pointer;
+      }
+      .humburger{
+        display: none;
+        flex-direction: column;
+        margin-top: 4px;
+        margin-bottom: 6px;
+      }
+      .humburger .line{
+        width: 20px;
+        height: 2px;
+        background-color: white;
+        margin-top: 4px;
+      }
+      #nav-toggle{
+        display: none;
+      }
+
+      @media screen and (max-width: 500px){
+        .container{
+          width: 70%;
+        }
+        .best-seller{
+          grid-template-columns: auto auto;
+        }
+        .detail-product{
+          flex-direction: column;
+        }
+        .detail-product .img-product{
+          width: 100%;
+        }
+        .detail-product .desc-product{
+          width: 100%;
+        }
+        .humburger{
+          display: flex;
+        }
+        .nav ul{
+          display: none;
+        }
+        #nav-toggle:checked + label + .nav-link{
+          display: flex;
+          flex-direction: column;
+          ul{
+            display: flex;
+            flex-direction: column;
+            margin-left: -5px;
+          }
+        }
+
       }
